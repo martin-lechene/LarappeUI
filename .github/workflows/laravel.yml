@@ -8,7 +8,8 @@ on:
 
 jobs:
   laravel-tests:
-
+    # Self-hosted runner: never run code from forks (outside contributors)
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: [self-hosted, hetzner]
     steps:
     - uses: actions/checkout@v6
